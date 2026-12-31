@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#176b4b" />
+    <title>RANGGA MART - Belanja Kebutuhan Harian</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <aside class="store-sidebar hidden" id="storeSidebar" aria-label="Navigasi pelanggan" inert aria-hidden="true">
+      <div class="store-sidebar-brand">
+        <span>🛒</span>
+        <strong>RANGGA MART</strong>
+      </div>
+      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Ciutkan menu" aria-expanded="true">
+        <span aria-hidden="true">☰</span>
+        <span class="sidebar-label">Sembunyikan menu</span>
+      </button>
+      <nav class="store-sidebar-navigation">
+        <button type="button" class="store-sidebar-link active" id="sidebarHome" aria-label="Beranda">
+          <span aria-hidden="true">🏠</span>
+          <span class="sidebar-label">Beranda</span>
+        </button>
+        <button type="button" class="store-sidebar-link hidden" id="sidebarLogin" aria-label="Masuk">
+          <span aria-hidden="true">🔑</span>
+          <span class="sidebar-label">Masuk / Daftar</span>
+        </button>
+        <button type="button" class="store-sidebar-link" id="sidebarProfile" aria-label="Profil">
+          <span aria-hidden="true">👤</span>
+          <span class="sidebar-label">Profil</span>
+        </button>
+      </nav>
+      <div class="store-sidebar-account">
+        <strong id="storeSidebarName">Pelanggan</strong>
+        <small id="storeSidebarUsername">Akun pelanggan</small>
+      </div>
+      <button type="button" class="customer-logout" id="customerLogout">
+        <span aria-hidden="true">↪</span>
+        <span class="sidebar-label">Keluar dari Akun</span>
+      </button>
+    </aside>
+
+    <!-- TOP INFORMATION BAR -->
+    <div class="top-bar">
+      <div class="wrap top-bar-inner">
+        <div class="top-info">
+          <span>📍 <span id="topStoreAddress">Memuat informasi alamat toko...</span></span>
+          <span>🕒 <span id="topStoreHours">Memuat jam operasional...</span></span>
+        </div>
+        <div class="top-message">
+          Belanja kebutuhan harian jadi lebih praktis!
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <header class="main-header">
+      <div class="wrap header-inner">
+        <a href="#home" class="brand">
+          <span class="brand-icon">🛒</span>
+          <span>
+            RANGGA<span class="brand-accent"> MART</span>
+            <small>Belanja Mudah Setiap Hari</small>
+          </span>
+        </a>
+
+        <nav class="main-nav">
+          <a href="#home" class="active">Beranda</a>
+          <a href="#kategori">Kategori</a>
+          <a href="#produk">Semua Produk</a>
+          <a href="#tentang">Tentang Toko</a>
+        </nav>
+
+        <div class="header-actions">
+  <button class="cart-button" id="cartOpen">
+    🛍 Keranjang <span id="cartCount">0</span>
+  </button>
+</div>
+    </header>
+
+    <main id="storeMain">
+      <!-- HERO SECTION -->
+      <section class="hero-section" id="home">
+        <div class="wrap hero-layout">
+          <div class="hero-left">
+            <span class="eyebrow">SELAMAT DATANG DI RANGGA MART</span>
+            <h1>Semua kebutuhan <span>ada di sini.</span></h1>
+            <p>
+              Dari kebutuhan dapur hingga perlengkapan rumah tangga. Temukan
+              berbagai kebutuhan sehari-hari dengan mudah melalui satu tempat
+              belanja.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#produk" class="btn primary">Mulai Belanja →</a>
+              <a href="#kategori" class="hero-secondary">Jelajahi Kategori</a>
+            </div>
+
+            <div class="hero-benefits">
+              <span>✓ Produk beragam</span>
+              <span>✓ Pemesanan praktis</span>
+              <span>✓ Layanan WhatsApp</span>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-image">
+              <img src="rangga_store.jpeg" alt="RANGGA MART" />
+            </div>
+
+            <div class="hero-floating-card">
+              <span>🛒</span>
+              <div>
+                <strong>Belanja lebih praktis</strong>
+                <small>Kebutuhan harian dalam satu tempat</small>
+              </div>
+            </div>
+
+            <div class="hero-label">TOKO KELONTONG SERBA ADA</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK INFORMATION -->
+      <section class="quick-info">
+        <div class="wrap quick-info-grid">
+          <article>
+            <span>🛍</span>
+            <div>
+              <strong>Belanja Praktis</strong>
+              <small>Pilih barang secara online</small>
+            </div>
+          </article>
+
+          <article>
+            <span>📦</span>
+            <div>
+              <strong>Banyak Pilihan</strong>
+              <small>Beragam kebutuhan harian</small>
+            </div>
+          </article>
+
+          <article>
+            <span>📱</span>
+            <div>
+              <strong>Pesan via WhatsApp</strong>
+              <small>Konfirmasi pesanan mudah</small>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CATEGORY SECTION -->
+      <section class="category-section section" id="kategori">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">BELANJA SESUAI KEBUTUHAN</span>
+              <h2>Jelajahi Kategori</h2>
+              <p>Pilih kategori untuk menemukan barang yang kamu cari.</p>
+            </div>
+          </div>
+
+          <div class="category-list" id="categoryList">
+    <p>Memuat kategori...</p>
+</div>
+      </section>
+
+      <!-- ALL PRODUCTS SECTION -->
+      <section class="section catalog-section" id="produk">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">PILIH KEBUTUHANMU</span>
+              <h2>Belanja Kebutuhan Harian</h2>
+              <p>Pilih produk yang dibutuhkan, lalu tekan untuk melihat detailnya.</p>
+            </div>
+            <label class="catalog-search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="search" type="search" placeholder="Cari nama produk..." aria-label="Cari produk">
+            </label>
+          </div>
+
+          <div class="catalog-result-count" id="productCount" aria-live="polite"></div>
+          <div class="product-grid" id="productGrid">
+            <p>Memuat produk...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORE INFORMATION -->
+      <section class="store-section section" id="tentang">
+        <div class="wrap store-layout">
+          <div class="store-description">
+            <span class="eyebrow">TENTANG RANGGA MART</span>
+            <h2>Satu tempat untuk berbagai kebutuhan.</h2>
+            <p>
+              RANGGA MART hadir untuk memudahkan pelanggan mendapatkan kebutuhan
+              sehari-hari melalui layanan pemesanan yang praktis.
+            </p>
+            <a href="#produk" class="btn primary">Mulai Belanja →</a>
+          </div>
+
+          <div class="store-details">
+            <article>
+              <span>📍</span>
+              <div>
+                <strong>Alamat Toko</strong>
+                <p id="storeAddress">Memuat informasi alamat toko...</p>
+              </div>
+            </article>
+
+            <article>
+              <span>🕒</span>
+              <div>
+                <strong>Jam Operasional</strong>
+                <p id="storeHours">Memuat jam operasional...</p>
+              </div>
+            </article>
+
+            <article>
+              <span>📱</span>
+              <div>
+                <strong>Hubungi Kami</strong>
+                <p>WhatsApp: <a id="storeWhatsapp" href="https://wa.me/6285751679462" target="_blank" rel="noopener noreferrer"><span id="storePhone">6285751679462</span></a></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer" id="mainFooter">
+      <div class="wrap footer-layout">
+        <div class="footer-brand">
+          <a href="#home" class="brand">🛒 RANGGA MART</a>
+          <p>
+            Toko kelontong serba ada untuk memenuhi berbagai kebutuhan
+            sehari-hari.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navigasi</h4>
+          <a href="#home">Beranda</a>
+          <a href="#kategori">Kategori</a>
+          <a href="#produk">Semua Produk</a>
+        </div>
+
+        <div class="footer-links">
+          <h4>Layanan</h4>
+          <a href="#tentang">Tentang Toko</a>
+          <a href="#cara-pesan">Cara Pemesanan</a>
+        </div>
+
+        <div class="footer-links">
+          <h4>Hubungi Kami</h4>
+          <p>WhatsApp: <a id="footerStoreWhatsapp" href="https://wa.me/6285751679462" target="_blank" rel="noopener noreferrer"><span id="footerStorePhone">6285751679462</span></a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="wrap">
+          © <span id="year"></span> RANGGA MART. Semua hak dilindungi.
+        </div>
+      </div>
+    </footer>
+
+    <!-- PRODUCT DETAIL CONTAINER -->
+    <section id="productDetailPage" class="page-container hidden">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="#home">Beranda</a>
+          <span>/</span>
+          <span>Detail Produk</span>
+        </div>
+        <div id="detailContent"></div>
+      </div>
+    </section>
+
+    <!-- CART PAGE -->
+    <section id="cartPage" class="page-container hidden">
+      <div class="wrap">
+        <div class="page-heading">
+          <span class="eyebrow">DAFTAR BELANJA</span>
+          <h2>Keranjang Belanja</h2>
+          <p>Periksa kembali produk sebelum melanjutkan pembayaran.</p>
+          <button type="button" class="btn light" id="continueShopping">← Kembali belanja</button>
+        </div>
+
+        <div class="cart-layout">
+          <div class="cart-main">
+            <div id="cartItems"></div>
+          </div>
+
+          <aside class="cart-summary">
+            <h3>Ringkasan Belanja</h3>
+            <div id="cartSummary"></div>
+            <button type="button" class="btn primary full" id="checkoutOpen">
+              Lanjut ke Checkout
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER PROFILE POPUP -->
+    <div class="overlay" id="customerDashboard" role="dialog" aria-modal="true" aria-labelledby="customerPageTitle">
+      <section class="modal profile-modal">
+        <button class="x" type="button" data-close="customerDashboard" aria-label="Tutup profil">×</button>
+        <header class="profile-modal-heading">
+          <span class="customer-avatar">👤</span>
+          <div>
+            <span class="eyebrow">AKUN SAYA</span>
+            <h2 id="customerPageTitle">Profil Pengguna</h2>
+            <p>Informasi akun untuk memudahkan proses pemesanan.</p>
+          </div>
+        </header>
+        <div class="profile-summary-card">
+          <div><small>Nama lengkap</small><strong id="profileSummaryName">Lengkapi profil</strong></div>
+          <div><small>Username</small><strong id="profileSummaryUsername">-</strong></div>
+          <div><small>Nomor WhatsApp</small><strong id="profileSummaryPhone">Lengkapi profil</strong></div>
+          <div><small>Alamat pengiriman</small><strong id="profileSummaryAddress">Lengkapi profil</strong></div>
+        </div>
+        <section class="profile-edit-section">
+          <h3>Ubah Data Profil</h3>
+          <form id="customerProfileForm" class="customer-profile-card">
+            <label>Nama lengkap<input type="text" name="nama" required maxlength="150" autocomplete="name"></label>
+            <label>Username<input type="text" name="username" readonly></label>
+            <label>Nomor WhatsApp<input type="tel" name="no_hp" required maxlength="20" autocomplete="tel" placeholder="Contoh: 081234567890"></label>
+            <label class="customer-address-field">Alamat lengkap<textarea name="alamat" required maxlength="1000" autocomplete="street-address" placeholder="Nama jalan, RT/RW, desa, kecamatan"></textarea></label>
+            <div class="customer-profile-actions">
+              <button type="submit" class="btn primary">Simpan Perubahan</button>
+              <span id="profileSaveMessage" role="status"></span>
+            </div>
+          </form>
+        </section>
+        <button type="button" class="btn light full profile-return" id="profileReturn">Kembali ke Toko</button>
+      </section>
+    </div>
+
+    <!-- CHECKOUT POPUP -->
+    <div class="overlay" id="waOrderModal">
+      <div class="modal">
+        <button class="x" type="button" data-close="waOrderModal" aria-label="Tutup pesanan">×</button>
+
+        <div class="modal-heading">
+          <span class="eyebrow">KONFIRMASI PESANAN</span>
+          <h2>Pesan Melalui WhatsApp</h2>
+          <p>Lengkapi informasi berikut untuk melanjutkan pesanan.</p>
+        </div>
+
+        <form id="orderForm">
+          <div class="checkout-card">
+            <h3>Daftar Barang</h3>
+            <div id="checkoutItems"></div>
+            <div id="checkoutSummary"></div>
+          </div>
+
+          <div class="checkout-card">
+            <h3>Informasi Pemesan</h3>
+            <p id="checkoutProfileNote" class="checkout-profile-note hidden">
+              Data ini diambil dari profil akun Anda.
+            </p>
+
+            <label>
+              Nama Lengkap
+              <input
+                type="text"
+                name="nama"
+                required
+                placeholder="Masukkan nama lengkap"
+                autocomplete="name"
+              />
+            </label>
+
+            <label>
+              Nomor WhatsApp
+              <input
+                type="tel"
+                name="no_hp"
+                required
+                placeholder="Contoh: 081234567890"
+                autocomplete="tel"
+              />
+            </label>
+
+            <label>
+              Alamat Lengkap
+              <textarea
+                name="alamat"
+                required
+                placeholder="Masukkan alamat lengkap"
+                autocomplete="street-address"
+              ></textarea>
+            </label>
+
+            <label>
+              Catatan Pesanan
+              <textarea
+                name="catatan"
+                placeholder="Catatan tambahan (opsional)"
+              ></textarea>
+            </label>
+          </div>
+
+          <button type="submit" class="btn primary full">
+            Pesan melalui WhatsApp
+          </button>
+          <button type="button" class="btn light full checkout-cancel" data-close="waOrderModal">
+            Batal, kembali belanja
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ACCOUNT MODAL -->
+    <div
+      class="overlay"
+      id="accountModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="accountModalTitle"
+    >
+      <div class="modal small">
+        <button class="x" type="button" data-close="accountModal" aria-label="Tutup login">×</button>
+
+        <div class="modal-heading">
+          <span class="eyebrow">AKUN PELANGGAN</span>
+          <h2 id="accountModalTitle">Masuk Akun</h2>
+          <p id="accountModalSubtitle">Masuk untuk melihat profil dan memesan barang.</p>
+        </div>
+
+        <form id="loginForm">
+          <label>
+            Email atau Username
+            <input type="text" name="username" required />
+          </label>
+
+          <label>
+            Password
+            <input type="password" name="password" required />
+          </label>
+
+          <button type="submit" class="btn primary full">Login</button>
+        </form>
+
+        <p class="account-switch">
+          Belum punya akun?
+          <button type="button" id="registerOpen">Daftar Sekarang</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div
+      class="overlay"
+      id="registerModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="registerModalTitle"
+    >
+      <div class="modal small">
+        <button class="x" type="button" data-close="registerModal" aria-label="Tutup registrasi">×</button>
+
+        <div class="modal-heading">
+          <span class="eyebrow">BUAT AKUN BARU</span>
+          <h2 id="registerModalTitle">Registrasi</h2>
+        </div>
+
+        <form id="registerForm">
+          <label>
+            Username
+            <input type="text" name="username" required />
+          </label>
+
+          <label>
+            Password
+            <input type="password" name="password" required minlength="6" placeholder="Minimal 6 karakter" />
+          </label>
+
+          <button type="submit" class="btn primary full">Daftar Akun</button>
+        </form>
+
+        <p class="account-switch">
+          Sudah punya akun?
+          <button type="button" id="loginOpen">Masuk</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div class="overlay" id="adminModal">
+      <div class="modal small">
+        <button class="x" type="button" data-close="adminModal">×</button>
+
+        <div class="modal-heading">
+          <span class="eyebrow">MANAJEMEN TOKO</span>
+          <h2>Login Admin</h2>
+          <p>Masuk ke sistem pengelolaan RANGGA MART.</p>
+        </div>
+
+        <form id="adminForm">
+          <label>
+            Username
+            <input
+              type="text"
+              name="username"
+              autocomplete="username"
+              required
+            />
+          </label>
+
+          <label>
+            Password
+            <input
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+
+          <button type="submit" class="btn dark full">Masuk Dashboard</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <!-- JAVASCRIPT -->
+     
+    <script src="app.js"></script>
+  </body>
+</html>

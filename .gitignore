@@ -1,0 +1,7 @@
+# Foto produk hasil upload admin (tetap simpan .htaccess-nya)
+uploads/*
+!uploads/.htaccess
+
+# Konfigurasi lokal / rahasia
+.env
+*.local.php
